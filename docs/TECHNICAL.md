@@ -16,7 +16,7 @@ another.
 | `tres-experiencias-para-pensar` (portal) | `portal` | none — static `index.html` |
 | `el-ultimo-museo` | `experiencias/el-ultimo-museo` | `npm install` + `node build.mjs` |
 | `ministerio-de-asuntos-imposibles` | `experiencias/ministerio-de-asuntos-imposibles` | `node herramientas/construir.js` |
-| piece 3 | `experiencias/<slug>` | to be defined |
+| `letania` | `experiencias/letania` | none — serves the committed `observatorio.html` |
 
 `ministerio-de-asuntos-imposibles` declares `installCommand: "echo no dependencies"`.
 It has no `package-lock.json` and no dependencies at all — its fonts are committed
@@ -28,6 +28,14 @@ self-contained HTML file with no runtime network dependency. There is no shared
 package, no workspace root, and no cross-piece import. That is deliberate — the
 coupling cost of a shared toolchain is not worth paying for four static pages,
 and it keeps each piece independently readable and independently deployable.
+
+`letania` is the one deliberate deviation from "sources only, built on deploy".
+Its build needs `gcc`, a WebAssembly compiler delivered through `pip install
+ziglang`, and roughly half an hour of simulation to regenerate the data the
+report is built from. Reproducing that inside a Vercel build would be fragile and
+would buy nothing, so the deployment serves the `observatorio.html` that the
+piece's own repository already distributes, and §5.3 records exactly what that
+artifact's reproducibility is and is not.
 
 Build contract for a piece, if you add one: a `vercel.json` in its directory
 declaring `buildCommand` and `outputDirectory`, producing an `index.html` in that
@@ -190,9 +198,65 @@ weakness. Do not reuse this construction for anything real.
 
 ---
 
-## 4. Evidence
+## 4. Letanía — simulation, preregistration and the viewer
 
-### 4.1 El último museo
+Source under [`experiencias/letania/`](../experiencias/letania/). The piece's own
+account of its results, in Spanish:
+[`INFORME.md`](../experiencias/letania/INFORME.md).
+
+### 4.1 The history is part of the evidence
+
+This piece was brought in with `git subtree add`, not copied, because its commit
+order is load-bearing: it is what shows the expectations and the thresholded
+predictions predate the data. Those six commits are in this repository's history
+and `git log --reverse` shows the chain:
+
+```
+be0b0ad  Expectativas, antes de programar
+eda60a4  Motor y calibracion con mundos mudos; ningun mundo hablante corrido
+5f9ad9c  Motor congelado, pruebas con control negativo y predicciones selladas
+b873346  Observatorio, analisis y exploratorio G antes de correrlo
+ebefc4d  Datos confirmatorios, analisis y exploratorios
+9c61222  Letania: informe, observatorio y prueba de amnesia
+```
+
+The piece states the honest bound on this itself: the timestamps are the clock of
+the machine it ran on, so the chain is evidence of *internal order*, not a
+third-party attestation of dates. `SELLO.sha256` and `EXPECTATIVAS.sha256` pin
+the content of `PREDICCIONES.md`, `EXPECTATIVAS.md`, `motor/mundo.c`,
+`laboratorio/lab.c` and `laboratorio/foto.h` against that order.
+
+### 4.2 One engine, compiled twice
+
+`motor/mundo.c` is a single C file with no libraries. It is compiled natively for
+the laboratory (`gcc -O3`) and to WebAssembly for the viewer (`zig cc -target
+wasm32-freestanding -nostdlib`), both with `-ffp-contract=off` so floating-point
+contraction cannot make the two diverge. `pruebas/wasm.mjs` asserts that the two
+builds live the same history bit for bit, by comparing run fingerprints.
+
+`observatorio/` is the viewer and decides nothing; T2 in the engine's own suite
+asserts that an observed world and an unobserved one end identical, and the
+mutation harness includes a mutation that breaks exactly that separation.
+
+### 4.3 Where this piece's numbers come from
+
+972 confirmatory runs with fresh seeds against a frozen engine and sealed
+predictions, plus 264 exploratory runs that the report labels as such. Each main
+condition has 12 worlds, and the unit of count is the world, not the inhabitant.
+Nineteen thresholded predictions: **12 held, 7 failed**, with the verdicts in
+`datos/veredictos.json`. On one of the five questions all three sealed
+predictions failed and the grouping was chosen after seeing the data — the
+report says so in place, rather than in a footnote.
+
+Also worth noting as method, not as result: the headline finding (a signal system
+that outlives its own function) entered the design as a control condition for a
+different question.
+
+---
+
+## 5. Evidence
+
+### 5.1 El último museo
 
 `npm test` in `experiencias/el-ultimo-museo` runs 11 tests
 ([`test/motor.test.mjs`](../experiencias/el-ultimo-museo/test/motor.test.mjs)).
@@ -215,7 +279,7 @@ every question. The 8! orderings are not all enumerated; the property follows
 from integer addition being commutative, and the test guards against a
 regression that would break that, not against an untested corner.
 
-### 4.2 Ministerio de Asuntos Imposibles
+### 5.2 Ministerio de Asuntos Imposibles
 
 `npm test` runs 40 tests across `pruebas/fundamentos.test.js`,
 `pruebas/motor.test.js` and `pruebas/tramite.test.js`. Verified in this
@@ -253,7 +317,43 @@ exhibits not yet written.
 
 ---
 
-## 5. Limitations and non-goals
+### 5.3 Letanía
+
+Verified in this repository on 2026-12-25, with `gcc` and `ziglang` installed
+locally:
+
+- `./salida/pruebas` — **8 of 8 engine tests pass** (determinism, observation
+  does not perturb, invariants, cut channel, payoff shape, newborns are naive,
+  rewind-and-replay, twins).
+- `node pruebas/wasm.mjs` — the native and WebAssembly builds produce
+  **identical run fingerprints** on all three seeds
+  (`2640733720`, `2928291841`, `3867341804`).
+- `./pruebas/mutaciones.sh` — **9 of 9 mutations detected**, each by a named
+  test. As with the ministry, this is a negative control on the suite over nine
+  specific defects, not a mutation score over the program.
+- `sha256sum -c SELLO.sha256 EXPECTATIVAS.sha256` — **5 of 5 OK**:
+  `PREDICCIONES.md`, `EXPECTATIVAS.md`, `motor/mundo.c`, `laboratorio/lab.c`,
+  `laboratorio/foto.h` are unchanged since they were sealed.
+
+**The built page is not byte-reproducible across toolchains, and this was checked
+rather than assumed.** Rebuilding `observatorio.html` here produced a different
+SHA-256 from the committed one. The divergence was isolated: everything before
+and after the embedded WebAssembly blob is byte-identical, and the first
+difference inside the blob falls in its `.debug_info` section — DWARF debug data
+whose contents depend on the build environment. The simulation's *behavior* is
+reproducible bit for bit (that is what the fingerprint test establishes); the
+*container* is not, because it embeds a binary carrying build-environment
+metadata. The deployed page is byte-identical to the committed artifact
+(`8baacca0e4fd77d6003aba6ad5bc049eb85615c0ade637157bbfe2b2a96a9861`), so what
+this deployment can offer is integrity against the committed file, not
+independent reconstruction from source:
+
+```bash
+curl -s https://letania.vercel.app | sha256sum
+sha256sum experiencias/letania/observatorio.html
+```
+
+## 6. Limitations and non-goals
 
 - **The weights are fiction.** They were chosen by hand and measure nothing
   about the real world. They are part of the piece, exactly like the exhibits.
@@ -294,9 +394,25 @@ Specific to the *Ministerio*:
   system refuses rather than silently re-resolving.
 - **The sealed envelope is a puzzle, not a cipher** (§3.5).
 
+Specific to *Letanía*:
+
+- **Signals, not a language.** No syntax, no composition, no conversation. The
+  report uses "word" for convenience and says so.
+- **"Meaning" means effect** — what a signal causes, and in what situation it is
+  emitted. No claim is made that anything understands anything.
+- **One corner of the parameter space.** The numbers hold for these costs, this
+  lifespan and this population size.
+- **The git chain proves order, not dates.** Timestamps come from the machine it
+  ran on (§4.1).
+- **Exploratory results are labeled, not laundered.** The amnesia comparison and
+  the fragility sweep are marked exploratory in the report and here; the
+  grouping for the fourth question was chosen after seeing the data, and all
+  three sealed predictions for it failed.
+- **The built page is not independently reproducible** (§5.3).
+
 ---
 
-## 6. Local development
+## 7. Local development
 
 ```bash
 cd experiencias/el-ultimo-museo
@@ -317,6 +433,22 @@ node bin/ministerio.js sala    # terminal counter; `ayuda` lists the commands
 
 Open `dist/ministerio.html` directly from the filesystem; the pure-JS SHA-256
 exists so that it works from `file://`.
+
+```bash
+cd experiencias/letania
+pip install ziglang               # in a venv; gcc, node and python3 also required
+./construir.sh                    # native laboratory + wasm engine → salida/
+./salida/pruebas
+node pruebas/wasm.mjs salida/mundo.wasm salida/pruebas
+./pruebas/mutaciones.sh
+sha256sum -c SELLO.sha256 EXPECTATIVAS.sha256
+```
+
+Re-running the 972 simulations (`rm -r datos/crudo && ./laboratorio/correr.sh 2`)
+took about half an hour on two cores; `observatorio/armar.py` then rebuilds
+`observatorio.html` from the data and the freshly compiled wasm. Note that the
+rebuilt page will not hash identically to the committed one — see §5.3 for why,
+and why that does not affect the results.
 
 The portal is plain static HTML with no build step — open `portal/index.html`.
 Its only dependencies are the three deployment URLs hard-coded as `href`s; update

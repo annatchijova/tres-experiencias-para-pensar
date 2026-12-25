@@ -15,7 +15,7 @@ network calls, no account, no tracking, no build step for the visitor.
 |---|---|---|
 | 1 | **[El último museo](https://el-ultimo-museo.vercel.app)** | Walk seven rooms of a museum about humanity, built four hundred years after the last human, by three AIs that never met one. Exhibits contradict each other. The curators change their minds in front of you, or recuse themselves. |
 | 2 | **[Ministerio de Asuntos Imposibles](https://ministerio-de-asuntos-imposibles.vercel.app)** | File a request with a ministry that administers phenomena nobody could prove exist. It issues a reasoned resolution, cites the norms it applied, hears your appeal, and audits its own legislation for contradictions — including the two articles that each claim authority over how contradictions are settled. |
-| 3 | *in preparation* | — |
+| 3 | **[Letanía](https://letania.vercel.app)** | Watch an artificial civilization invent shared signals nobody taught it — dialects, words that die — then lose its hearing and keep talking for sixty generations with nobody listening. The observatory lets you run worlds live, and the predictions were sealed in git before any of them ran. |
 
 A fourth page, the **[portal](https://tres-experiencias-para-pensar.vercel.app)**,
 is the door to all three.
@@ -41,6 +41,14 @@ anything it likes. The resolution you receive cites which norms it weighed and i
 what order. Declare that a different article prevails and the audit changes with
 it — a tie can vanish and a three-norm cycle can appear where none existed.
 
+*Letanía* goes further and refuses to let its own author off the hook. Eight
+expectations were written before a line of code existed; nineteen thresholded
+predictions were sealed after the pilots and before the confirmatory runs.
+Twelve held and seven failed, and the report says which, including one whole
+question where all three sealed predictions failed and the grouping was decided
+after seeing the data. The headline finding — a signal system that outlives its
+own function — was a control condition that turned into the main result.
+
 ## Try one
 
 ```bash
@@ -57,8 +65,19 @@ npm run construir              # regenerates dist/ministerio.html
 node bin/ministerio.js sala    # the same core, from a terminal counter
 ```
 
+```bash
+cd experiencias/letania
+./construir.sh                 # needs gcc, node, python3 and pip install ziglang
+./salida/pruebas                                      # 8 engine tests
+node pruebas/wasm.mjs salida/mundo.wasm salida/pruebas # native and wasm, same history
+./pruebas/mutaciones.sh                               # 9 mutations, each must be caught
+sha256sum -c SELLO.sha256 EXPECTATIVAS.sha256         # the predictions were sealed
+```
+
 Then open the built HTML file. Each is a single self-contained document — fonts
-included, nothing fetched.
+included, nothing fetched. *Letanía* ships its built `observatorio.html`,
+because rebuilding it takes a C toolchain and a half-hour of simulation; the
+other two are rebuilt from source on every deploy.
 
 ## Repository
 
@@ -70,12 +89,21 @@ tres-experiencias-para-pensar/
 │   │   ├── src/                 # engine, collection, drawings, floor plan
 │   │   ├── test/                # property tests over the full state space
 │   │   └── LEEME.md             # how this piece works, in Spanish
-│   └── ministerio-de-asuntos-imposibles/   # piece 2
-│       ├── src/corpus/          # legislation, agencies, rulings — all as data
-│       ├── src/nucleo/          # seal, ontology, calendar, engine, auditor
-│       ├── bin/                 # terminal counter over the same core
-│       ├── herramientas/        # builder + the mutation harness
-│       └── pruebas/             # 40 tests
+│   ├── ministerio-de-asuntos-imposibles/   # piece 2
+│   │   ├── src/corpus/          # legislation, agencies, rulings — all as data
+│   │   ├── src/nucleo/          # seal, ontology, calendar, engine, auditor
+│   │   ├── bin/                 # terminal counter over the same core
+│   │   ├── herramientas/        # builder + the mutation harness
+│   │   └── pruebas/             # 40 tests
+│   └── letania/                 # piece 3 — carries its own git history
+│       ├── motor/mundo.c        # the world; one file, no libraries
+│       ├── laboratorio/         # experiments and analysis
+│       ├── observatorio/        # the viewer; it decides nothing
+│       ├── datos/               # one file per run, plus summaries and verdicts
+│       ├── EXPECTATIVAS.md      # written before any code
+│       ├── PREDICCIONES.md      # 19 thresholded predictions, sealed before the runs
+│       ├── BITACORA.md          # every adjustment and change of mind, in order
+│       └── INFORME.md           # results, surprises and limits
 └── docs/TECHNICAL.md            # deployment architecture, invariants, limits
 ```
 

@@ -36,7 +36,6 @@ hr{border:none;border-top:1px solid var(--linea);margin:44px 0 0}
 
 .boton{display:inline-block;font:560 .95rem/1.25 var(--rot);padding:.68em 1.05em;border:1.5px solid var(--tinta);background:var(--tinta);color:var(--luz);border-radius:3px;text-decoration:none}
 .boton:hover{background:var(--prusia)}
-.pendiente{display:inline-block;font:560 .95rem/1.25 var(--rot);padding:.68em 1.05em;border:1.5px dashed var(--linea);color:var(--suave);border-radius:3px}
 
 .marca{display:block;width:100%;height:auto;background:var(--prusia)}
 .marca rect.hueco{fill:var(--prusia);stroke:var(--luz);stroke-width:3}
@@ -99,12 +98,23 @@ footer p{max-width:70ch}
       <div class="cuerpo">
         <div>
           <span class="num">Tres</span>
-          <h2>En preparación</h2>
-          <p>La tercera experiencia todavía se está montando.</p>
-          <p><span class="pendiente">Todavía no abre</span></p>
+          <h2>Letanía</h2>
+          <p>Una civilización artificial que inventa señales sin que nadie se las enseñe, y un observatorio para mirarla sin hablarle. Los habitantes arman un código compartido, con dialectos y palabras que mueren. Después les sacaron el oído: siguieron hablando sesenta generaciones sin que nadie los oyera. Las predicciones estaban selladas antes de correr nada; de diecinueve, se cumplieron doce.</p>
+          <p><a class="boton" href="https://letania.vercel.app">Entrar al observatorio</a></p>
         </div>
-        <svg class="marca" viewBox="0 0 220 150" role="img" aria-label="Sala todavía sin montar">
-          <g class="tenue"><rect x="12" y="12" width="196" height="126"/></g>
+        <svg class="marca" viewBox="0 0 220 150" role="img" aria-label="Señales que se repiten y se apagan">
+          <rect class="hueco" x="12" y="12" width="196" height="126"/>
+          <g fill="#eaf3f7">
+            <circle cx="40" cy="48" r="5"/><circle cx="62" cy="48" r="5"/><circle cx="84" cy="48" r="5"/>
+            <circle cx="106" cy="48" r="5"/><circle cx="128" cy="48" r="5"/><circle cx="150" cy="48" r="5"/>
+            <circle cx="172" cy="48" r="5"/>
+            <circle cx="40" cy="76" r="5"/><circle cx="62" cy="76" r="5"/><circle cx="84" cy="76" r="5"/>
+            <circle cx="106" cy="76" r="5" opacity=".55"/><circle cx="128" cy="76" r="5" opacity=".3"/>
+            <circle cx="150" cy="76" r="5" opacity=".16"/><circle cx="172" cy="76" r="5" opacity=".08"/>
+            <circle cx="40" cy="104" r="5"/><circle cx="62" cy="104" r="5"/><circle cx="84" cy="104" r="5"/>
+            <circle cx="106" cy="104" r="5"/><circle cx="128" cy="104" r="5"/><circle cx="150" cy="104" r="5"/>
+            <circle cx="172" cy="104" r="5"/>
+          </g>
         </svg>
       </div>
     </li>
