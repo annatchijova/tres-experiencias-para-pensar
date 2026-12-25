@@ -78,3 +78,10 @@ Registro en orden, con lo que se ajustó y lo que se había visto al ajustarlo.
   original) en 12 de 12 mundos, 30 generaciones más. Con ese costo un lenguaje útil ni siquiera nace. Mecanismo que
   propongo: a cada trazo le sigue algo bueno, que hubiera pasado igual, y el trazo se lleva el crédito. Si es así, con un
   costo mayor que cualquier ganancia posible (1,2) se tiene que apagar. Corro eso como última prueba.
+- **Un hueco que encontré al escribir.** Comparar muertes contra el gemelo sin era mezcla dos cosas: el recuerdo y que la
+  era dejó otra población. En mente P con q=0,3 hay 15% menos muertes una generación después, casi sin aviso. Prueba de
+  amnesia: el mismo mundo, en el mismo instante, borrando en los vivos solo lo aprendido sobre presagio y resguardo. La
+  diferencia entre recordar y no recordar es entonces solo del recuerdo. Exploratorio.
+- **La prueba de amnesia me dio la razón a medias.** El 15% de la mente P era efecto de la población, no del recuerdo: al
+  borrar la memoria no cambia nada. En la mente R el recuerdo sí evita muertes por sí solo. El informe usa estos números.
+- **Nombre.** Letanía: lo que se sigue diciendo cuando ya nadie lo está escuchando.
