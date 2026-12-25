@@ -66,3 +66,15 @@ Registro en orden, con lo que se ajustó y lo que se había visto al ajustarlo.
   sin jóvenes que miren, se corta en dos generaciones; aguanta que hablar cueste 0,4 pero no 0,8; si los ojos llegan una
   generación más tarde sobrevive, si llegan tres más tarde no. Al no estar sellado de antemano, cuenta como pista, no como
   confirmación.
+- **El análisis se cayó por un motivo que no había previsto: mundos vacíos.** Con hablar a 0,8 hay pueblos de mente P que
+  se extinguieron. No se callan: siguen hablando hasta morirse de hambre. El análisis dividía por cero encuentros. Ahora los
+  cuenta como "extintos". No se tocó ni un dato.
+- **G me corrigió.** La letanía sigue en 12 de 12 mundos con las condiciones de F y en 0 de 12 con casi cualquier otra:
+  si hablar cuesta 0,2 en vez de 0,05, si los jóvenes no miran o si los ojos llegan una sola generación más tarde.
+  Acerté lo de los jóvenes y me equivoqué en las otras dos.
+- **Exploratorio G2.** Queda una duda: ¿es frágil siempre, o solo en el momento de la transición? Espero que, una vez
+  instalada (10 generaciones), aguante un costo de 0,2 y de 0,4, y que con 0,8 se apague de a poco.
+- **G2 también me corrigió, para el otro lado.** Una vez instalada, la letanía aguanta un costo de 0,8 (16 veces el
+  original) en 12 de 12 mundos, 30 generaciones más. Con ese costo un lenguaje útil ni siquiera nace. Mecanismo que
+  propongo: a cada trazo le sigue algo bueno, que hubiera pasado igual, y el trazo se lleva el crédito. Si es así, con un
+  costo mayor que cualquier ganancia posible (1,2) se tiene que apagar. Corro eso como última prueba.

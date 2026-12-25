@@ -1,17 +1,97 @@
 [
  {
+  "k": "A1",
+  "ok": true,
+  "txt": "comunican P 12/12, R 12/12"
+ },
+ {
+  "k": "A2",
+  "ok": true,
+  "txt": "comunican 0/48"
+ },
+ {
+  "k": "A3",
+  "ok": true,
+  "txt": "comunican 0/24; habla P 0.65, R 0.002"
+ },
+ {
+  "k": "A5",
+  "ok": true,
+  "txt": "R comunica con q=0,2: 12/12; q=0,3: 8/12"
+ },
+ {
+  "k": "A4",
+  "ok": false,
+  "txt": "nacen 12/12 con actuar a 0,5 y 12/12 con hablar a 0,4"
+ },
+ {
+  "k": "B1",
+  "ok": true,
+  "txt": "coincidencia media P 0.0947, R 0.0726 (azar 0,083)"
+ },
+ {
+  "k": "B2",
+  "ok": true,
+  "txt": "brecha positiva P 12/12, R 12/12; se achica en P 12/12, R 12/12; mediana P 0.3345 a 0.13935, R 0.21315 a 0.0873"
+ },
+ {
+  "k": "B3",
+  "ok": true,
+  "txt": "minimo P 0.9991, R 1.0"
+ },
+ {
+  "k": "C1",
+  "ok": true,
+  "txt": "maxima cadena a una generacion con q=0,1: 0.006704"
+ },
+ {
+  "k": "C2",
+  "ok": false,
+  "txt": "R q=1, 10 veces o mas: +1 gen [12, 12], +4 gen [2, 12] de 12"
+ },
+ {
+  "k": "C3",
+  "ok": false,
+  "txt": "muertes frente al gemelo: q=1 -0.701, q=0,1 -0.262"
+ },
+ {
+  "k": "C4",
+  "ok": false,
+  "txt": "condiciones con ambas cosas: [('R', 0.1, 0.16, 12, 0.000315)]"
+ },
+ {
+  "k": "D1",
+  "ok": false,
+  "txt": "P 1/28, R 13/22"
+ },
+ {
+  "k": "D2",
+  "ok": false,
+  "txt": "a 2 generaciones, resto de uso P 0.3098 R 0.1123; resto de comprension P 0.3496 R 0.2166"
+ },
+ {
+  "k": "D3",
+  "ok": false,
+  "txt": "sector que recupera su palabra 8 generaciones despues de volver: R 0.531 (sin quitar nada: 0.906); P 0.458 (sin quitar nada: 0.875)"
+ },
+ {
+  "k": "E1",
+  "ok": true,
+  "txt": "maximo 0.0044 bits por encuentro"
+ },
+ {
   "k": "F1",
   "ok": true,
-  "txt": "10/10"
+  "txt": "12/12"
  },
  {
   "k": "F2",
   "ok": true,
-  "txt": "11/11"
+  "txt": "12/12"
  },
  {
   "k": "F3",
   "ok": true,
-  "txt": "10/10; palabras 5.0 a 2.0"
+  "txt": "12/12; palabras 5.0 a 2.0"
  }
 ]

@@ -5,7 +5,7 @@ import json,glob,math,itertools,statistics as st,sys
 from collections import defaultdict,Counter
 D=defaultdict(list)
 for f in sorted(glob.glob('datos/crudo/*.json')):
-    d=json.load(open(f)); D[d['exp']].append(d)
+    d=json.loads(open(f).read().replace('-nan','0').replace('nan','0')); D[d['exp']].append(d)   # nan: mundo extinguido, sin encuentros que promediar
 print({k:len(v) for k,v in D.items()},file=sys.stderr)
 med=lambda x:st.median(x) if x else None
 rng=lambda x:[min(x),max(x)] if x else None
@@ -21,7 +21,7 @@ if D['A']:
     b=[d for d in D['A'] if d['cs']==.05 and d['ca']==.25]
     g=defaultdict(list)
     for d in b: g[(d['mente'],d['canal'],d['q'])].append(d)
-    est=lambda d:'com' if com(d) else ('balb' if d['habla']>.5 else ('calla' if d['habla']<.1 else 'medio'))
+    est=lambda d:'extinto' if d['viv']==0 else 'com' if com(d) else ('balb' if d['habla']>.5 else ('calla' if d['habla']<.1 else 'medio'))
     out['A']=[{'mente':MN[k[0]],'canal':k[1],'q':k[2],'n':len(v),'est':dict(Counter(est(d) for d in v)),'viv':med([d['viv'] for d in v]),'exito':r(med([d['exito'] for d in v])),'habla':r(med([d['habla'] for d in v])),'neto':r(med([d['neto'] for d in v])),'do_r':r(med([d['do_r'] for d in v]))} for k,v in sorted(g.items())]
     for a in out['A']: print(a,file=sys.stderr)
     q1=[sum(com(d) for d in g[(m,0,.1)]) for m in (0,1)]; ver('A1',min(q1)>=11,f'comunican P {q1[0]}/12, R {q1[1]}/12')
@@ -31,7 +31,7 @@ if D['A']:
     c=defaultdict(list)
     for d in D['A']:
         if d['canal']==0 and d['q']==.1 and d['seed']<=1006: c[(d['mente'],d['cs'],d['ca'])].append(d)
-    out['costos']=[{'mente':MN[k[0]],'cs':k[1],'ca':k[2],'n':len(v),'com':sum(com(d) for d in v),'habla':r(med([d['habla'] for d in v]),2),'viv':med([d['viv'] for d in v])} for k,v in sorted(c.items())]
+    out['costos']=[{'mente':MN[k[0]],'cs':k[1],'ca':k[2],'n':len(v),'com':sum(com(d) for d in v),'extintos':sum(d['viv']==0 for d in v),'habla':r(med([d['habla'] for d in v]),2),'viv':med([d['viv'] for d in v])} for k,v in sorted(c.items())]
     for a in out['costos']: print(a,file=sys.stderr)
     f=lambda cs,ca:sum(com(d) for m in (0,1) for d in c[(m,cs,ca)]); ver('A4',any(a['com']==0 for a in out['costos']) and f(.05,.5)<f(.4,.25),f'nacen {f(.05,.5)}/12 con actuar a 0,5 y {f(.4,.25)}/12 con hablar a 0,4')
 # ---------- B
