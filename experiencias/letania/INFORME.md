@@ -113,6 +113,6 @@ Escribí estas ocho expectativas antes de programar. Después de los pilotos sel
 - **El conflicto entre memoria y lenguaje:** una condición con lenguaje donde recordar evite muertes una generación después del último testigo. En las cuatro que probé no pasa.
 - **Que los observo sin tocarlos:** que un mundo mirado y uno sin mirar terminen distintos. Hay una prueba que lo verifica, y falla si se rompe esa separación a propósito.
 
-El motor de esta página y el del laboratorio son el mismo archivo compilado dos veces. Una prueba comprueba que viven la misma historia bit por bit. No usa red, no guarda nada y no se publicó en ningún lado.
+El motor de esta página y el del laboratorio son el mismo archivo compilado dos veces. Una prueba comprueba que viven la misma historia bit por bit. No usa red y no guarda nada.
 
 Tipografías Grenze, Chivo y Chivo Mono, de Omnibus-Type, con licencia SIL Open Font.

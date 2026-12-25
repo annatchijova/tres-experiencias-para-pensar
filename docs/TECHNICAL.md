@@ -344,9 +344,19 @@ whose contents depend on the build environment. The simulation's *behavior* is
 reproducible bit for bit (that is what the fingerprint test establishes); the
 *container* is not, because it embeds a binary carrying build-environment
 metadata. The deployed page is byte-identical to the committed artifact
-(`8baacca0e4fd77d6003aba6ad5bc049eb85615c0ade637157bbfe2b2a96a9861`), so what
+(`4c524eeefee2224cd1ca78d4af82d0ed3295ab924697c1a5b2a784e1d7fe71cf`), so what
 this deployment can offer is integrity against the committed file, not
 independent reconstruction from source:
+
+That hash is not the one the piece arrived with
+(`8baacca0e4fd77d6003aba6ad5bc049eb85615c0ade637157bbfe2b2a96a9861`). One
+sentence was edited after publication: the report's closing line said the work
+"no se publicó en ningún lado", which publishing it made false, and it now reads
+"No usa red y no guarda nada." The edit was applied as an anchored patch to
+`INFORME.md`, `observatorio/informe.html` and `observatorio.html` rather than by
+rebuilding, specifically so that the embedded WebAssembly stays the exact binary
+the piece's author compiled and tested — verified byte-identical across the
+edit, and it still compiles.
 
 ```bash
 curl -s https://letania.vercel.app | sha256sum
