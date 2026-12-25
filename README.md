@@ -1,0 +1,70 @@
+# Tres experiencias para pensar
+
+**English · [Español](README_ES.md) · [Technical README](docs/TECHNICAL.md)**
+
+Most interactive pieces that want you to think hand you the conclusion at the
+end. These three don't. Each one sets up a problem, shows you the evidence it
+has, and leaves the conclusion to whoever walked in.
+
+They live in one repository because they share a shape: one HTML file each, no
+network calls, no account, no tracking, no build step for the visitor.
+
+## The three
+
+| | Piece | What you do in it |
+|---|---|---|
+| 1 | **[El último museo](https://el-ultimo-museo.vercel.app)** | Walk seven rooms of a museum about humanity, built four hundred years after the last human, by three AIs that never met one. Exhibits contradict each other. The curators change their minds in front of you, or recuse themselves. |
+| 2 | *in preparation* | — |
+| 3 | *in preparation* | — |
+
+A fourth page, the **[portal](https://tres-experiencias-para-pensar.vercel.app)**,
+is the door to all three.
+
+> The pieces are in Rioplatense Spanish. This README is in English so the
+> engineering is readable to anyone; the work itself is not translated.
+
+## What "leaves the conclusion to the visitor" means concretely
+
+In *El último museo* it is mechanical, not rhetorical. Each curator keeps an
+integer score per hypothesis and only asserts one when it leads the runner-up by
+a fixed margin. The museum writes a conclusion on the wall only when a majority
+of the non-recused curators hold it. Open a different drawer and the wall text
+changes — including to "we don't know", and including to a hypothesis nobody had
+considered until an exhibit opened it.
+
+One of the seven rooms asks a question the museum structurally cannot answer: its
+dependencies form a cycle. The room says so instead of guessing.
+
+## Try one
+
+```bash
+cd experiencias/el-ultimo-museo
+npm install && npm run build   # writes museo.html
+npm test                       # 11 tests over all 256 drawer states
+```
+
+Then open `museo.html`. It is a single self-contained file — fonts included,
+nothing fetched.
+
+## Repository
+
+```
+tres-experiencias-para-pensar/
+├── portal/                      # the fourth page: door to the three
+├── experiencias/
+│   └── el-ultimo-museo/         # piece 1 — source, build, tests
+│       ├── src/                 # engine, collection, drawings, floor plan
+│       ├── test/                # property tests over the full state space
+│       └── LEEME.md             # how this piece works, in Spanish
+└── docs/TECHNICAL.md            # deployment architecture, invariants, limits
+```
+
+Each piece and the portal deploy as a separate Vercel project from its own
+subdirectory of this repo. How that is wired, what each piece guarantees, and
+where those guarantees stop is in the
+**[Technical README](docs/TECHNICAL.md)**.
+
+## License
+
+Apache 2.0 — see [LICENSE](LICENSE). Typefaces are open-licensed; see
+[NOTICE](NOTICE).

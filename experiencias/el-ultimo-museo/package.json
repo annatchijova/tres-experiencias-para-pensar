@@ -1,0 +1,19 @@
+{
+  "name": "the-last-museum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "El último museo: un museo sobre la humanidad, curado por quienes no la conocieron.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/gochi-hand": "^5.3.1",
+    "@fontsource/nothing-you-could-do": "^5.3.1",
+    "@fontsource/reenie-beanie": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}

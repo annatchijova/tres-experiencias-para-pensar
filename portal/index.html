@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tres experiencias para pensar</title>
+<meta name="description" content="Tres piezas interactivas que se recorren en el navegador. Cada una propone un problema y deja que la conclusion la saque quien entra.">
+<style>
+:root{
+  --papel:#eef2f1; --papel2:#e0e8ea; --tinta:#0c2947; --suave:#41607c;
+  --prusia:#123d69; --linea:#a9c0ce; --luz:#eaf3f7;
+  --rot:"Archivo",system-ui,-apple-system,Segoe UI,sans-serif;
+  --tex:"Alegreya",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.19rem/1.5 var(--tex)}
+main{max-width:1060px;margin:0 auto;padding:clamp(28px,7vw,76px) 28px 90px}
+h1,h2,h3{font-family:var(--rot);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,8.4vw,5.6rem);font-weight:600;letter-spacing:-.045em;line-height:.9;margin-bottom:.34em}
+p{margin:0 0 .8em;max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #3f86bd;outline-offset:3px}
+.rotulo{font-family:var(--rot);font-size:.84rem;line-height:1.45;color:var(--suave);font-weight:560;letter-spacing:.02em}
+.intro{font-size:1.28rem;line-height:1.42}
+hr{border:none;border-top:1px solid var(--linea);margin:44px 0 0}
+
+.salas{list-style:none;margin:0;padding:0}
+.sala{border-bottom:1px solid var(--linea);padding:30px 0}
+.sala h2{font-size:1.9rem;font-weight:620;letter-spacing:-.02em;margin-bottom:.22em}
+.sala .num{font-family:var(--rot);font-size:.84rem;font-weight:660;color:var(--suave);display:block;margin-bottom:.9em}
+.sala p{margin-bottom:1em}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px 40px;align-items:start}
+@media (max-width:720px){.cuerpo{grid-template-columns:1fr}}
+
+.boton{display:inline-block;font:560 .95rem/1.25 var(--rot);padding:.68em 1.05em;border:1.5px solid var(--tinta);background:var(--tinta);color:var(--luz);border-radius:3px;text-decoration:none}
+.boton:hover{background:var(--prusia)}
+.pendiente{display:inline-block;font:560 .95rem/1.25 var(--rot);padding:.68em 1.05em;border:1.5px dashed var(--linea);color:var(--suave);border-radius:3px}
+
+.marca{display:block;width:100%;height:auto;background:var(--prusia)}
+.marca rect.hueco{fill:var(--prusia);stroke:var(--luz);stroke-width:3}
+.marca .tenue{fill:none;stroke:var(--luz);stroke-width:1.2;stroke-dasharray:3 5;opacity:.5}
+
+footer{margin-top:46px;font-family:var(--rot);font-size:.84rem;color:var(--suave)}
+footer p{max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+  <p class="rotulo">Tres piezas interactivas, en el navegador</p>
+  <h1>Tres experiencias<br>para pensar</h1>
+  <p class="intro">Cada una plantea un problema y se niega a resolverlo por quien entra. No piden cuenta, no mandan nada por la red, y se recorren en un rato.</p>
+
+  <hr>
+
+  <ul class="salas">
+    <li class="sala">
+      <div class="cuerpo">
+        <div>
+          <span class="num">Uno</span>
+          <h2>El último museo</h2>
+          <p>Hace cuatrocientos años que no hay humanos. Tres inteligencias artificiales que no los conocieron arman un museo con lo que quedó: siete salas, piezas que se desmienten entre sí, y curadores que cambian de opinión con la evidencia o se recusan cuando no les alcanza.</p>
+          <p><a class="boton" href="https://el-ultimo-museo.vercel.app">Entrar al museo</a></p>
+        </div>
+        <svg class="marca" viewBox="0 0 220 150" role="img" aria-label="Plano esquemático de siete salas">
+          <rect class="hueco" x="12" y="12" width="84" height="58"/>
+          <rect class="hueco" x="104" y="12" width="48" height="58"/>
+          <rect class="hueco" x="160" y="12" width="48" height="58"/>
+          <rect class="hueco" x="12" y="78" width="48" height="60"/>
+          <rect class="hueco" x="68" y="78" width="60" height="60"/>
+          <rect class="hueco" x="136" y="78" width="72" height="34"/>
+          <g class="tenue"><rect x="136" y="120" width="72" height="18"/></g>
+        </svg>
+      </div>
+    </li>
+
+    <li class="sala">
+      <div class="cuerpo">
+        <div>
+          <span class="num">Dos</span>
+          <h2>En preparación</h2>
+          <p>La segunda experiencia todavía se está montando.</p>
+          <p><span class="pendiente">Todavía no abre</span></p>
+        </div>
+        <svg class="marca" viewBox="0 0 220 150" role="img" aria-label="Sala todavía sin montar">
+          <g class="tenue"><rect x="12" y="12" width="196" height="126"/></g>
+        </svg>
+      </div>
+    </li>
+
+    <li class="sala">
+      <div class="cuerpo">
+        <div>
+          <span class="num">Tres</span>
+          <h2>En preparación</h2>
+          <p>La tercera experiencia todavía se está montando.</p>
+          <p><span class="pendiente">Todavía no abre</span></p>
+        </div>
+        <svg class="marca" viewBox="0 0 220 150" role="img" aria-label="Sala todavía sin montar">
+          <g class="tenue"><rect x="12" y="12" width="196" height="126"/></g>
+        </svg>
+      </div>
+    </li>
+  </ul>
+
+  <footer>
+    <p>Código abierto bajo Apache 2.0. Las tres viven en un mismo repositorio porque comparten forma: una sola página, sin red, sin cuenta, sin seguimiento. <a href="https://github.com/annatchijova/tres-experiencias-para-pensar">Ver el código</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
