@@ -1,0 +1,16 @@
+{
+  "materia": "IDENTIDAD",
+  "pretension": "RECONOCER",
+  "solicitante": { "nombre": "Un eco", "naturaleza": "DEPENDIENTE" },
+  "contraparte": { "nombre": "quien gritó primero", "naturaleza": "HUMANA" },
+  "objeto": "que la voz original era la suya",
+  "relato": "Sostiene que esa tarde habló primero y que el otro lo repitió antes.",
+  "pruebas": [
+    { "tipo": "TESTIMONIO", "sentido": "AFIRMA", "texto": "La quebrada, que oyó a los dos." },
+    { "tipo": "TESTIMONIO", "sentido": "NIEGA", "texto": "La quebrada, que oyó a los dos." }
+  ],
+  "autorreferente": false,
+  "perjuicio": "SOLICITANTE",
+  "voluntad": "SE_OPONE",
+  "antiguedad": "LARGA"
+}

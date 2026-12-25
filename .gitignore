@@ -6,3 +6,8 @@
 node_modules/
 public/
 museo.html
+dist/
+
+# Written at runtime by the ministry's terminal counter
+libro-de-actas.json
+*.tmp

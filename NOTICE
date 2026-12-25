@@ -1,5 +1,14 @@
 Tres experiencias para pensar
 Copyright 2026 Anna Tchijova
 
-This product includes open-licensed typefaces (Archivo, Alegreya, Gochi Hand,
-Nothing You Could Do, Reenie Beanie) distributed under the SIL Open Font License 1.1.
+This product includes open-licensed typefaces, all under the SIL Open Font
+License 1.1:
+
+  El último museo
+    Archivo, Alegreya, Gochi Hand, Nothing You Could Do, Reenie Beanie
+    (fetched at build time from the @fontsource packages)
+
+  Ministerio de Asuntos Imposibles
+    Archivo, Manuale, Chivo Mono
+    (vendored under experiencias/ministerio-de-asuntos-imposibles/fuentes/,
+     each with its own license file alongside)

@@ -14,7 +14,7 @@ network calls, no account, no tracking, no build step for the visitor.
 | | Piece | What you do in it |
 |---|---|---|
 | 1 | **[El último museo](https://el-ultimo-museo.vercel.app)** | Walk seven rooms of a museum about humanity, built four hundred years after the last human, by three AIs that never met one. Exhibits contradict each other. The curators change their minds in front of you, or recuse themselves. |
-| 2 | *in preparation* | — |
+| 2 | **[Ministerio de Asuntos Imposibles](https://ministerio-de-asuntos-imposibles.vercel.app)** | File a request with a ministry that administers phenomena nobody could prove exist. It issues a reasoned resolution, cites the norms it applied, hears your appeal, and audits its own legislation for contradictions — including the two articles that each claim authority over how contradictions are settled. |
 | 3 | *in preparation* | — |
 
 A fourth page, the **[portal](https://tres-experiencias-para-pensar.vercel.app)**,
@@ -25,26 +25,40 @@ is the door to all three.
 
 ## What "leaves the conclusion to the visitor" means concretely
 
-In *El último museo* it is mechanical, not rhetorical. Each curator keeps an
-integer score per hypothesis and only asserts one when it leads the runner-up by
-a fixed margin. The museum writes a conclusion on the wall only when a majority
-of the non-recused curators hold it. Open a different drawer and the wall text
-changes — including to "we don't know", and including to a hypothesis nobody had
-considered until an exhibit opened it.
+In both pieces it is mechanical, not rhetorical.
 
+In *El último museo*, each curator keeps an integer score per hypothesis and only
+asserts one when it leads the runner-up by a fixed margin. The museum writes a
+conclusion on the wall only when a majority of the non-recused curators hold it.
+Open a different drawer and the wall text changes — including to "we don't know",
+and including to a hypothesis nobody had considered until an exhibit opened it.
 One of the seven rooms asks a question the museum structurally cannot answer: its
-dependencies form a cycle. The room says so instead of guessing.
+dependencies form a cycle, and the room says so instead of guessing.
+
+In the *Ministerio*, evidence is four-valued: a fact can be on record, on record
+as false, both, or neither, and a contradiction does not let the system conclude
+anything it likes. The resolution you receive cites which norms it weighed and in
+what order. Declare that a different article prevails and the audit changes with
+it — a tie can vanish and a three-norm cycle can appear where none existed.
 
 ## Try one
 
 ```bash
 cd experiencias/el-ultimo-museo
 npm install && npm run build   # writes museo.html
-npm test                       # 11 tests over all 256 drawer states
+npm test                       # 11 tests, 4 of them over all 256 drawer states
 ```
 
-Then open `museo.html`. It is a single self-contained file — fonts included,
-nothing fetched.
+```bash
+cd experiencias/ministerio-de-asuntos-imposibles
+npm test                       # 40 tests, no dependencies to install
+npm run romper                 # breaks the code 16 ways; a test must catch each
+npm run construir              # regenerates dist/ministerio.html
+node bin/ministerio.js sala    # the same core, from a terminal counter
+```
+
+Then open the built HTML file. Each is a single self-contained document — fonts
+included, nothing fetched.
 
 ## Repository
 
@@ -52,10 +66,16 @@ nothing fetched.
 tres-experiencias-para-pensar/
 ├── portal/                      # the fourth page: door to the three
 ├── experiencias/
-│   └── el-ultimo-museo/         # piece 1 — source, build, tests
-│       ├── src/                 # engine, collection, drawings, floor plan
-│       ├── test/                # property tests over the full state space
-│       └── LEEME.md             # how this piece works, in Spanish
+│   ├── el-ultimo-museo/         # piece 1 — source, build, tests
+│   │   ├── src/                 # engine, collection, drawings, floor plan
+│   │   ├── test/                # property tests over the full state space
+│   │   └── LEEME.md             # how this piece works, in Spanish
+│   └── ministerio-de-asuntos-imposibles/   # piece 2
+│       ├── src/corpus/          # legislation, agencies, rulings — all as data
+│       ├── src/nucleo/          # seal, ontology, calendar, engine, auditor
+│       ├── bin/                 # terminal counter over the same core
+│       ├── herramientas/        # builder + the mutation harness
+│       └── pruebas/             # 40 tests
 └── docs/TECHNICAL.md            # deployment architecture, invariants, limits
 ```
 

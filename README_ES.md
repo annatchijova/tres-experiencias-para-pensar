@@ -14,7 +14,7 @@ sin red, sin cuenta, sin seguimiento, sin nada que instalar para visitarlas.
 | | Pieza | Qué se hace adentro |
 |---|---|---|
 | 1 | **[El último museo](https://el-ultimo-museo.vercel.app)** | Se recorren siete salas de un museo sobre la humanidad, armado cuatrocientos años después del último humano por tres inteligencias artificiales que no conocieron ninguno. Las piezas se desmienten entre sí. Los curadores cambian de opinión adelante tuyo, o se recusan. |
-| 2 | *en preparación* | — |
+| 2 | **[Ministerio de Asuntos Imposibles](https://ministerio-de-asuntos-imposibles.vercel.app)** | Se presenta una solicitud ante una institución que administra fenómenos cuya existencia no se pudo demostrar. Dicta una resolución fundada, cita las normas que aplicó, tramita el recurso y audita su propia legislación — incluidos los dos artículos que dicen cada uno cómo se resuelven las contradicciones, y se contradicen entre sí. |
 | 3 | *en preparación* | — |
 
 Una cuarta página, el **[portal](https://tres-experiencias-para-pensar.vercel.app)**,
@@ -22,26 +22,42 @@ es la puerta a las tres.
 
 ## Qué quiere decir, en concreto, "deja la conclusión a quien entró"
 
-En *El último museo* es mecánico, no retórico. Cada curador lleva un puntaje
-entero por hipótesis y afirma algo sólo si le saca una ventaja fija a la segunda
-opción. El museo escribe una conclusión en la pared sólo cuando la sostiene la
-mayoría de los curadores que no se recusaron. Si se abre otro cajón, el texto de
-la pared cambia — incluso a "no sabemos", e incluso a una hipótesis que nadie
-había considerado hasta que una pieza la abrió.
+En las dos piezas es mecánico, no retórico.
 
-Una de las siete salas hace una pregunta que el museo estructuralmente no puede
-contestar: sus dependencias forman un ciclo. La sala lo dice en vez de adivinar.
+En *El último museo*, cada curador lleva un puntaje entero por hipótesis y afirma
+algo sólo si le saca una ventaja fija a la segunda opción. El museo escribe una
+conclusión en la pared sólo cuando la sostiene la mayoría de los curadores que no
+se recusaron. Si se abre otro cajón, el texto de la pared cambia — incluso a "no
+sabemos", e incluso a una hipótesis que nadie había considerado hasta que una
+pieza la abrió. Una de las siete salas hace una pregunta que el museo
+estructuralmente no puede contestar: sus dependencias forman un ciclo, y la sala
+lo dice en vez de adivinar.
+
+En el *Ministerio*, la constancia tiene cuatro valores: un hecho puede constar,
+constar como falso, constar de las dos maneras, o no constar, y de una
+contradicción no se sigue cualquier cosa. La resolución que te llega cita qué
+normas pesó y en qué orden. Si declarás que prevalece otro artículo, la auditoría
+cambia con eso: un empate puede desaparecer y puede nacer un círculo de tres
+normas que antes no existía.
 
 ## Probar una
 
 ```bash
 cd experiencias/el-ultimo-museo
 npm install && npm run build   # escribe museo.html
-npm test                       # 11 tests sobre los 256 estados de cajones
+npm test                       # 11 tests, 4 de ellos sobre los 256 estados de cajones
 ```
 
-Después se abre `museo.html`. Es un solo archivo autocontenido: las tipografías
-van adentro y no se pide nada por la red.
+```bash
+cd experiencias/ministerio-de-asuntos-imposibles
+npm test                       # 40 pruebas, sin dependencias que instalar
+npm run romper                 # rompe el código de 16 maneras; alguna prueba tiene que notarlo
+npm run construir              # regenera dist/ministerio.html
+node bin/ministerio.js sala    # el mismo núcleo, desde el mostrador de terminal
+```
+
+Después se abre el HTML construido. Cada uno es un solo documento autocontenido:
+las tipografías van adentro y no se pide nada por la red.
 
 ## Repositorio
 
@@ -49,10 +65,16 @@ van adentro y no se pide nada por la red.
 tres-experiencias-para-pensar/
 ├── portal/                      # la cuarta página: puerta a las tres
 ├── experiencias/
-│   └── el-ultimo-museo/         # pieza 1 — fuente, build, tests
-│       ├── src/                 # motor, colección, dibujos, plano
-│       ├── test/                # tests de propiedades sobre todo el espacio de estados
-│       └── LEEME.md             # cómo funciona esta pieza por dentro
+│   ├── el-ultimo-museo/         # pieza 1 — fuente, build, tests
+│   │   ├── src/                 # motor, colección, dibujos, plano
+│   │   ├── test/                # tests de propiedades sobre todo el espacio de estados
+│   │   └── LEEME.md             # cómo funciona esta pieza por dentro
+│   └── ministerio-de-asuntos-imposibles/   # pieza 2
+│       ├── src/corpus/          # legislación, organismos, fallos — todo como datos
+│       ├── src/nucleo/          # sello, ontología, calendario, motor, auditor
+│       ├── bin/                 # mostrador de terminal sobre el mismo núcleo
+│       ├── herramientas/        # constructor + control negativo de las pruebas
+│       └── pruebas/             # 40 pruebas
 └── docs/TECHNICAL.md            # arquitectura de despliegue, invariantes, límites
 ```
 

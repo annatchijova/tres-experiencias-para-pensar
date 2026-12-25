@@ -1,0 +1,15 @@
+{
+  "name": "ministerio-de-asuntos-imposibles",
+  "version": "1.0.0",
+  "description": "Sistema informático oficial del Ministerio de Asuntos Imposibles",
+  "type": "module",
+  "private": true,
+  "bin": { "ministerio": "bin/ministerio.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test pruebas/*.test.js",
+    "romper": "node herramientas/romper.js",
+    "construir": "node herramientas/construir.js",
+    "mostrador": "node bin/ministerio.js"
+  }
+}
