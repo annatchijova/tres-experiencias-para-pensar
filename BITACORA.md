@@ -6,3 +6,54 @@ Registro en orden, con lo que se ajustó y lo que se había visto al ajustarlo.
   canal cortado (semillas 901 a 903). Con los valores calculados a mano de entrada la población se
   sostiene alrededor de 510 de 1040 celdas, y una temporada de 60 ticks mata cerca de 280. No hizo
   falta ajustar nada. Todavía no se corrió ningún mundo con habla.
+- **Primer mundo con habla (semillas 801 y 802): fracaso.** Hablan en el 91% de los encuentros, actúan en
+  el 73% y aciertan casi lo mismo que al azar. Yo esperaba que, si fracasaban, se callaran. Balbucean.
+- **Defecto mío, no hallazgo.** También hablaban el 86% de las veces con el canal cortado, donde hablar solo
+  cuesta. Causa: el olvido llevaba todos los pesos hacia cero, y callarse o no actuar dan recompensa cero,
+  así que eran las únicas opciones que se olvidaban sin poder recuperarse. Corrección: olvidar es volver al
+  estado ingenuo (los pesos con los que se nace), no a la nada. El criterio para aceptar la corrección es
+  del mundo cortado: ahí tienen que aprender a callarse.
+- **Segunda corrección, mismo criterio.** Con el canal cortado seguían hablando el 83%: los jóvenes veían los
+  trazos pero no podían ver un silencio. Ahora también ven que el testigo se calló. En el mundo cortado
+  bajan a 65%, y se quedan ahí: con tan pocas consecuencias negativas (0,05 por trazo) no llegan a callarse
+  en una vida. Eso ya no lo toqué.
+- **Lo que no esperaba.** Con mi configuración preferida, jóvenes que imitan todo lo que ven, no hay lenguaje
+  ni en 12000 ticks (87 generaciones). Si solo imitan lo que salió bien, aparece en las tres semillas piloto,
+  con particiones distintas del anillo, y la población pasa de unos 620 a unos 1030 habitantes.
+- **Cambio de diseño que sale de ahí.** "Imitar todo" y "imitar lo que sirve" dejan de ser dos modos y pasan a
+  ser los extremos de una perilla, q: cuánto pesa lo que se vio fallar en relación con lo que se vio
+  funcionar. Pregunta nueva, que no estaba en el plan: ¿hay algún q que permita a la vez construir un
+  lenguaje y conservar algo que hace generaciones que no se pone a prueba?
+- **Barrido piloto (semilla 805; fuerza de imitación 0,3/1/2, peso ingenuo 0,1/0,05/0,02, q 0/0,1/0,3/1).**
+  En las nueve combinaciones, con q=1 no hay lenguaje. Con q hasta 0,3 lo hay en casi todas. La configuración
+  inicial estaba pegada al umbral: alcanzaba q=0,02 para que no naciera nada. Base elegida: el centro del
+  barrido (imitación 1, peso ingenuo 0,05), no la combinación que mejor rinde. q base 0,1.
+- **Temporadas de 60 ticks no alcanzan** para que nazca un aviso (semilla 806): mueren unos 770 y no aprenden
+  nada. El "acontecimiento" pasa a ser una *era* peligrosa de 600 ticks, unas tres vidas. Ahí sí aparece un
+  aviso para resguardarse (la cadena presagio-trazo-resguardo sube de 0,003 a 0,80) mientras la población
+  cae y se recupera.
+- **Pregunta 1, primera respuesta: no.** Cuando la era termina, el aviso se pierde casi del todo antes de que
+  muera el último que la vivió (de 0,80 a 0,015), y una generación después no se distingue del mundo sin era.
+  Pasa con todos los q y con resguardo gratis o caro (semilla 807).
+- **Lo que no esperaba:** el costo de resguardarse no cambia nada. Yo pensaba que el aviso moría castigado por
+  las falsas alarmas. No: muere por transmisión. Cada generación lo recibe un poco más diluido.
+- **Hipótesis que sale de ahí.** Estos habitantes eligen en proporción exacta a lo que vieron. Así, una costumbre
+  sin consecuencias solo puede diluirse, porque nada la empuja de vuelta. Una mente que *regulariza* (que
+  exagera lo más frecuente, como hacen los chicos con una lengua inconsistente) podría sostenerla. Se agrega
+  ese rasgo como interruptor, para probarlo. Esto se diseñó DESPUÉS de ver el resultado negativo.
+- **Mi expectativa 8 está mal, al menos en el piloto (semilla 811).** En el mundo donde ambos ven lo mismo y
+  nadie oye, no nacen palabras supersticiosas ordenadas. Los que eligen en proporción balbucean sin
+  estructura (0,005 bits entre trazo y condición) y los que regularizan se callan. Motivo: si todo sale bien
+  digas lo que digas, ningún trazo le gana a otro y nada rompe la simetría. La estructura necesita que
+  equivocarse de trazo cueste algo.
+- **Entonces hace falta un impostor mejor.** Para que la pregunta 4 sea difícil de verdad se agrega un mundo donde el
+  lenguaje nace con función y después la pierde: primero solo pueden oír; más tarde empiezan a ver la
+  condición con sus propios ojos y el canal se corta. Si siguen hablando, es habla con estructura que nadie
+  escucha.
+- **El impostor funcionó mejor de lo que imaginaba (semilla 812).** Un pueblo que regulariza, que primero tuvo un
+  lenguaje útil y después empezó a ver con sus propios ojos y quedó sordo, sigue hablando 20 generaciones más
+  tarde: habla en el 99% de los encuentros, con casi el mismo reparto de trazos que sus antepasados, y nadie oye.
+  Si el mismo mundo empieza directamente sordo y con ojos, se calla. Lo que hacen los vivos depende entonces de una época
+  que ninguno vivió. Con una sola semilla no afirmo nada: va a las corridas confirmatorias.
+- **Motor congelado.** A partir de acá no se tocan reglas ni parámetros base. Semillas confirmatorias: 1001 en
+  adelante, nunca usadas.

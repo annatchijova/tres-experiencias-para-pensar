@@ -31,7 +31,7 @@ typedef unsigned long long u64;
 enum {
   P_SEED, P_CHANNEL,      /* 0 normal, 1 cortado, 2 revuelto */
   P_SEE,                  /* prob. de que el que responde tambien vea la condicion */
-  P_IMIT, P_BETA,         /* 0 nada, 1 solo lo que salio bien, 2 todo */
+  P_IMIT, P_BETA,         /* 0 los jovenes no miran, 1 miran */
   P_G, P_CA, P_CS, P_CQ, P_D,
   P_PHI, P_W0, P_SIL0, P_REST0, P_EPS, P_NU,
   P_POMEN, P_POMEN_S, P_LETHAL,
@@ -39,6 +39,8 @@ enum {
   P_ARC_T, P_ARC_A, P_ARC_N, P_ARC_END,
   P_FOUND,                /* densidad fundadora */
   P_S0T, P_S0D, P_S1T, P_S1D, P_S2T, P_S2D, P_S3T, P_S3D,
+  P_QF,                   /* q: peso de lo que se vio fallar frente a lo que se vio funcionar */
+  P_SHARP,                /* 0 elige en proporcion a lo vivido; 1 regulariza: en proporcion al cuadrado */
   P_OMEN_OFF,             /* desde este momento no hay mas presagios (0 = nunca) */
   NPAR
 };
@@ -57,8 +59,8 @@ static double V[N][NP][NA];      /* condicion vista -> accion (solo mundos con o
 static int  tag[N][NS], dep[N][NS];         /* linaje de cada trazo en cada cabeza */
 static int  origT[MAXORIG], nOrig;
 static double cnt[32];
-static double jSA[NS][NA], jPS[NP][NS], jPA[NP][NA];
-static int  logb[NLOG][8]; static int logn;
+static double jSA[NS][NA], jPS[NP][NS], jPA[NP][NA], jPSA[NP][NS][NA];
+static int  bita[NLOG][8]; static int logn;
 
 static void zero(void *p, u64 n){ unsigned char *c = p; for(u64 i=0;i<n;i++) c[i]=0; }
 
@@ -88,26 +90,28 @@ static int arc_gone(int th,int t){
   if(P[P_ARC_END]>0 && t>=(int)P[P_ARC_END]) return 0;
   int d=(th-(int)P[P_ARC_A]+R)%R; return d<n;
 }
-static int choose(const double *w,int n){
-  double s=0; for(int i=0;i<n;i++) s+=w[i];
+static int choose(const double *w0,int n){
+  double w[NA], s=0; int q=P[P_SHARP]>0; for(int i=0;i<n;i++){ w[i]=q?w0[i]*w0[i]:w0[i]; s+=w[i]; }
   double u=ru()*s; for(int i=0;i<n;i++){ u-=w[i]; if(u<0) return i; } return n-1;
 }
 static const double KER[3]={1.0,0.5,0.15};
 static void floor_row(double*w,int n){ double e=P[P_EPS]; for(int i=0;i<n;i++) if(w[i]<e) w[i]=e; }
-static void decay(double*w,int n){ double f=1.0-P[P_PHI]; for(int i=0;i<n;i++) w[i]*=f; }
+/* olvidar es volver al estado ingenuo con el que se nace; w[0] es callarse o seguir en lo suyo */
+static void decay(double*w,int n,double phi,double inert){
+  w[0]+=phi*(inert-w[0]); for(int i=1;i<n;i++) w[i]+=phi*(P[P_W0]-w[i]); }
 
 /* refuerzo de una fila de acciones; las del anillo generalizan a sus vecinas */
 static void learnA(double*w,int a,double r){
-  decay(w,NA);
+  decay(w,NA,P[P_PHI],P[P_REST0]);
   if(a>=1&&a<=R){ for(int k=-2;k<=2;k++) w[1+(a-1+k+R)%R]+=r*KER[k<0?-k:k]; }
   else w[a]+=r;
   floor_row(w,NA);
 }
 /* refuerzo del que habla; condiciones parecidas generalizan */
 static void learnS(double (*s)[NS],int th,int m,double r){
-  if(th==OMEN){ decay(s[th],NS); s[th][m]+=r; floor_row(s[th],NS); return; }
+  if(th==OMEN){ decay(s[th],NS,P[P_PHI],P[P_SIL0]); s[th][m]+=r; floor_row(s[th],NS); return; }
   for(int k=-2;k<=2;k++){ int q=(th+k+R)%R; double kk=KER[k<0?-k:k];
-    double f=1.0-P[P_PHI]*kk; for(int i=0;i<NS;i++) s[q][i]*=f;
+    decay(s[q],NS,P[P_PHI]*kk,P[P_SIL0]);
     s[q][m]+=r*kk; floor_row(s[q],NS); }
 }
 
@@ -162,10 +166,11 @@ static void encounter(int i){
   if(m && heard==m && good) lineage(i,j,m);
 
   /* los jovenes miran */
-  int im=(int)P[P_IMIT]; int young=(int)P[P_YOUTH]; double be=P[P_BETA];
-  if(im && (im==2 || good)) for(int k=0;k<8;k++){ int b=nb(j,k);
+  int im=(int)P[P_IMIT]; int young=(int)P[P_YOUTH]; double be=P[P_BETA]*(good?1.0:P[P_QF]);
+  if(im && be>0) for(int k=0;k<8;k++){ int b=nb(j,k);
     if(!occ[b]||b==i||tick-born[b]>=young) continue;
-    if(m){ learnS(S[b],th,m,be); if(ch==0) learnA(L[b][m],a,be);
+    learnS(S[b],th,m,be);                     /* tambien se ve que el testigo se callo (m=0) */
+    if(m){ if(ch==0) learnA(L[b][m],a,be);
            if(!tag[b][m]&&tag[i][m]){ tag[b][m]=tag[i][m]; dep[b][m]=dep[i][m]+1; } }
     if(P[P_SEE]>0) learnA(V[b][th],a,be);
   }
@@ -176,8 +181,8 @@ static void encounter(int i){
   cnt[9]+=ei+ej;
   if(th==OMEN){ cnt[10]++; if(m) cnt[11]++; if(a==SHEL) cnt[12]++; if(hit) cnt[13]++; }
   else { cnt[14]++; cnt[15]+=ei+ej; if(a==SHEL) cnt[16]++; }
-  jSA[m][a]++; jPS[th][m]++; jPA[th][a]++;
-  int *g=logb[logn%NLOG]; g[0]=i;g[1]=j;g[2]=th;g[3]=m;g[4]=heard;g[5]=a;g[6]=good;g[7]=hit; logn++;
+  jSA[m][a]++; jPS[th][m]++; jPA[th][a]++; jPSA[th][m][a]++;
+  int *g=bita[logn%NLOG]; g[0]=i;g[1]=j;g[2]=th;g[3]=m;g[4]=heard;g[5]=a;g[6]=good;g[7]=hit; logn++;
 
   if(hit && ru()<P[P_LETHAL]) die(j,2);
 }
@@ -198,19 +203,19 @@ EXPORT double* w_params(void){ return P; }
 EXPORT int w_npar(void){ return NPAR; }
 EXPORT void w_defaults(void){
   zero(P,sizeof P);
-  P[P_SEED]=1; P[P_IMIT]=2; P[P_BETA]=0.3; P[P_G]=1; P[P_CA]=0.25; P[P_CS]=0.05; P[P_CQ]=0.25; P[P_D]=4;
-  P[P_PHI]=0.02; P[P_W0]=0.1; P[P_SIL0]=0.5; P[P_REST0]=1.0; P[P_EPS]=0.01; P[P_NU]=0.01;
+  P[P_SEED]=1; P[P_IMIT]=1; P[P_QF]=0.1; P[P_BETA]=1; P[P_G]=1; P[P_CA]=0.25; P[P_CS]=0.05; P[P_CQ]=0.25; P[P_D]=4;
+  P[P_PHI]=0.02; P[P_W0]=0.05; P[P_SIL0]=0.5; P[P_REST0]=1.0; P[P_EPS]=0.01; P[P_NU]=0.01;
   P[P_POMEN]=0.04; P[P_POMEN_S]=0.25; P[P_LETHAL]=0.05;
   P[P_FOR0]=0.2; P[P_FOR1]=0.6; P[P_EREP]=20; P[P_ECH]=8; P[P_EMAX]=40; P[P_LMIN]=140; P[P_LMAX]=260; P[P_YOUTH]=40;
   P[P_FOUND]=0.4;
 }
-EXPORT void w_reset_counters(void){ zero(cnt,sizeof cnt); zero(jSA,sizeof jSA); zero(jPS,sizeof jPS); zero(jPA,sizeof jPA); }
+EXPORT void w_reset_counters(void){ zero(cnt,sizeof cnt); zero(jSA,sizeof jSA); zero(jPS,sizeof jPS); zero(jPA,sizeof jPA); zero(jPSA,sizeof jPSA); }
 EXPORT void w_init(void){
   u32 s=(u32)P[P_SEED]; rng[0]=s*2654435761u; rng[1]=s^0x9e3779b9u; rng[2]=0x5f3759dfu; rng[3]=1;
   for(int i=0;i<64;i++) rnext(rng);
   zero(occ,sizeof occ); zero(id,sizeof id); zero(par,sizeof par); zero(born,sizeof born); zero(life,sizeof life);
   zero(gen,sizeof gen); zero(en,sizeof en); zero(S,sizeof S); zero(L,sizeof L); zero(V,sizeof V);
-  zero(tag,sizeof tag); zero(dep,sizeof dep); zero(logb,sizeof logb); logn=0; nOrig=0; nextId=0; alive_n=0; tick=0;
+  zero(tag,sizeof tag); zero(dep,sizeof dep); zero(bita,sizeof bita); logn=0; nOrig=0; nextId=0; alive_n=0; tick=0;
   w_reset_counters(); off=ri(R);
   for(int c=0;c<N;c++) if(ru()<P[P_FOUND]){ newborn(c,0,0,10.0+ru()*10.0); }
   for(int c=0;c<N;c++) if(occ[c]) born[c]=-ri((int)P[P_LMIN]);     /* edades fundadoras mezcladas */
@@ -224,6 +229,7 @@ EXPORT int w_inseason(void){ return inseason(tick); }
 EXPORT double* w_cnt(void){ return cnt; }
 EXPORT double* w_jSA(void){ return &jSA[0][0]; }
 EXPORT double* w_jPS(void){ return &jPS[0][0]; }
+EXPORT double* w_jPSA(void){ return &jPSA[0][0][0]; }
 EXPORT double* w_jPA(void){ return &jPA[0][0]; }
 EXPORT int* w_occ(void){ return occ; }
 EXPORT int* w_id(void){ return id; }
@@ -233,7 +239,7 @@ EXPORT int* w_par(void){ return par; }
 EXPORT int* w_tag(void){ return &tag[0][0]; }
 EXPORT int* w_dep(void){ return &dep[0][0]; }
 EXPORT int* w_origT(void){ return origT; }
-EXPORT int* w_log(void){ return &logb[0][0]; }
+EXPORT int* w_log(void){ return &bita[0][0]; }
 EXPORT int w_logn(void){ return logn; }
 EXPORT double* w_S(int c){ return &S[c][0][0]; }
 EXPORT double* w_L(int c){ return &L[c][0][0]; }
@@ -251,7 +257,8 @@ EXPORT u32 w_hash(void){                       /* huella de todo lo que afecta e
 static u32 orng[4]={11,22,33,44};
 static int oi(int n){ return (int)(((u64)rnext(orng)*(u64)n)>>32); }
 static double PRO[NP][NS], COM[NS][NA];
-static void normrow(const double*w,int n,double*o){ double s=0; for(int i=0;i<n;i++) s+=w[i]; for(int i=0;i<n;i++) o[i]=w[i]/s; }
+static void normrow(const double*w,int n,double*o){ double s=0; int q=P[P_SHARP]>0;
+  for(int i=0;i<n;i++){ o[i]=q?w[i]*w[i]:w[i]; s+=o[i]; } for(int i=0;i<n;i++) o[i]/=s; }
 
 EXPORT void o_tables(void){                   /* disposiciones medias de la poblacion viva */
   zero(PRO,sizeof PRO); zero(COM,sizeof COM); if(!alive_n) return; double t[32];
