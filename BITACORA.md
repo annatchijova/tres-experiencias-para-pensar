@@ -57,3 +57,12 @@ Registro en orden, con lo que se ajustó y lo que se había visto al ajustarlo.
   que ninguno vivió. Con una sola semilla no afirmo nada: va a las corridas confirmatorias.
 - **Motor congelado.** A partir de acá no se tocan reglas ni parámetros base. Semillas confirmatorias: 1001 en
   adelante, nunca usadas.
+- **Reinicio de las corridas confirmatorias, a los tres minutos.** Dos procesos escribían en el mismo archivo y las
+  líneas largas podían mezclarse. Ahora cada corrida escribe el suyo. Mismas semillas, mismo motor sellado: como el
+  mundo es determinista, los resultados no pueden cambiar por reiniciar.
+- **Durante las corridas.** Miré los primeros mundos de F antes de que terminara el lote, para elegir el nombre del
+  proyecto y armar la interfaz. No cambió ninguna regla, semilla ni umbral.
+- **Exploratorio G, posterior a ver F.** Para entender por qué sigue el habla que nadie oye. Lo que espero antes de correrlo:
+  sin jóvenes que miren, se corta en dos generaciones; aguanta que hablar cueste 0,4 pero no 0,8; si los ojos llegan una
+  generación más tarde sobrevive, si llegan tres más tarde no. Al no estar sellado de antemano, cuenta como pista, no como
+  confirmación.
